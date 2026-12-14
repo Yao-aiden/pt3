@@ -5,17 +5,37 @@ class StaffController extends Controller {
 
     public function __construct() {
         $this->model = $this->model("staffmodel");
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+    }
+
+    // Set a one-shot flash message for the next page load
+    private function flash($message, $context = 'success') {
+        $_SESSION['flash'] = [
+            'message' => $message,
+            'context' => $context
+        ];
     }
 
     public function index() {
         $records = $this->model->readAll();
-        $this->view("staffs", ["staffs" => $records]);
+
+        // Pull and clear the flash message, if any
+        $flash = $_SESSION['flash'] ?? null;
+        unset($_SESSION['flash']);
+
+        $this->view("staffs", [
+            "staffs" => $records,
+            "flash" => $flash
+        ]);
     }
 
     public function save() {
         $data = $_POST;
         $this->model->create($data);
 
+        $this->flash('Staff created successfully.', 'success');
         $this->index();
     }
 
@@ -36,6 +56,7 @@ class StaffController extends Controller {
       $data = $_POST;
       $this->model->update($data);
 
+      $this->flash('Staff updated successfully.', 'success');
       $this->index();
     }
 
@@ -46,6 +67,7 @@ class StaffController extends Controller {
       }
 
       $this->model->delete($id);
+      $this->flash('Staff deleted successfully.', 'danger');
       $this->index();
     }
 }
