@@ -33,9 +33,9 @@ ob_start();
                     <label for="pid" class="form-label">Product ID <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="product_num" id="pid" type="text" class="form-control" placeholder="Enter Product ID"
                       value="<?php echo isset($aproduct) ? htmlspecialchars($aproduct['fld_product_num']) : ''; ?>" required>
-                    <div class="invalid-feedback">
-                        Please enter the Product ID.
-                    </div>
+            <div class="invalid-feedback">
+                Please enter the Product ID.
+            </div>
                 </div>
                 <div class="col-md-3">
                     <label for="name" class="form-label">Name <span class="text-danger" aria-hidden="true">*</span></label>
@@ -63,9 +63,9 @@ ob_start();
                           <option value="<?= htmlspecialchars($brand) ?>" <?= $selectedBrand === $brand ? 'selected' : '' ?>><?= htmlspecialchars($brand) ?></option>
                       <?php endforeach; ?>
                   </select>
-                  <div class="invalid-feedback">
-                      Please select a Brand.
-                  </div>
+            <div class="invalid-feedback">
+                Please select a Brand.
+            </div>
                 </div>
 
                 <div class="col-md-3">
