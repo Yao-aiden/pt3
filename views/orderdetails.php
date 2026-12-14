@@ -34,10 +34,16 @@ ob_start();
                             <option value="<?= htmlspecialchars($product['fld_product_num']) ?>" <?= (($adetail['fld_product_num'] ?? '') == $product['fld_product_num']) ? 'selected' : '' ?>><?= htmlspecialchars($product['fld_product_name']) ?> (Stock = <?= htmlspecialchars($product['fld_product_quantity']) ?>)</option>
                         <?php endforeach; ?>
                     </select>
+                    <div class="invalid-feedback">
+                        Please select a product.
+                    </div>
                 </div>
                 <div class="col-md-4">
                     <label for="quantity" class="form-label">Quantity <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="quantity" id="quantity" type="number" class="form-control" min="1" value="<?= htmlspecialchars($adetail['fld_order_detail_quantity'] ?? '1') ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter a quantity of 1 or more.
+                    </div>
                 </div>
             </div>
             <hr class="mt-4 mb-3">

@@ -33,14 +33,23 @@ ob_start();
                     <label for="pid" class="form-label">Product ID <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="product_num" id="pid" type="text" class="form-control" placeholder="Enter Product ID"
                       value="<?php echo isset($aproduct) ? htmlspecialchars($aproduct['fld_product_num']) : ''; ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter the Product ID.
+                    </div>
                 </div>
                 <div class="col-md-3">
                     <label for="name" class="form-label">Name <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="product_name" id="name" type="text" class="form-control" placeholder="Enter Product Name" value="<?= htmlspecialchars($aproduct['fld_product_name'] ?? '') ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter the product name.
+                    </div>
                 </div>
                 <div class="col-md-3">
                     <label for="price" class="form-label">Price <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="product_price" id="price" type="number" class="form-control" placeholder="Enter Price" value="<?= htmlspecialchars($aproduct['fld_product_price'] ?? '') ?>" required min="0" step="0.01">
+                    <div class="invalid-feedback">
+                        Please enter a valid price (0 or more).
+                    </div>
                 </div>
                 <div class="col-md-3">
                   <label for="brand" class="form-label">Brand <span class="text-danger" aria-hidden="true">*</span></label>
@@ -54,6 +63,9 @@ ob_start();
                           <option value="<?= htmlspecialchars($brand) ?>" <?= $selectedBrand === $brand ? 'selected' : '' ?>><?= htmlspecialchars($brand) ?></option>
                       <?php endforeach; ?>
                   </select>
+                  <div class="invalid-feedback">
+                      Please select a Brand.
+                  </div>
                 </div>
 
                 <div class="col-md-3">
@@ -68,6 +80,9 @@ ob_start();
                             <option value="<?= htmlspecialchars($option) ?>" <?= $selected === $option ? 'selected' : '' ?>><?= htmlspecialchars($option) ?></option>
                         <?php endforeach; ?>
                     </select>
+                    <div class="invalid-feedback">
+                        Please select a type.
+                    </div>
                 </div>
 
                 <div class="col-md-3">
@@ -82,11 +97,17 @@ ob_start();
                             <option value="<?= htmlspecialchars($option) ?>" <?= $selected === $option ? 'selected' : '' ?>><?= htmlspecialchars($option) ?></option>
                         <?php endforeach; ?>
                     </select>
+                    <div class="invalid-feedback">
+                        Please select a design style.
+                    </div>
                 </div>
 
                 <div class="col-md-3">
                     <label for="quantity" class="form-label">Quantity <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="product_quantity" id="quantity" type="number" class="form-control" placeholder="Enter Quantity" value="<?= htmlspecialchars($aproduct['fld_product_quantity'] ?? '') ?>" required min="0">
+                    <div class="invalid-feedback">
+                        Please enter a quantity (0 or more).
+                    </div>
                 </div>
                 <div class="col-md-3">
                     <label for="product_image" class="form-label">Image</label>

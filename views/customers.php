@@ -32,10 +32,16 @@ ob_start();
                 <div class="col-md-3">
                     <label for="customer_num" class="form-label">Customer ID <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="customer_num" id="customer_num" type="text" class="form-control" placeholder="Enter Customer ID" value="<?= htmlspecialchars($acustomer['fld_customer_num'] ?? '') ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter the customer ID.
+                    </div>
                 </div>
                 <div class="col-md-3">
                     <label for="customer_name" class="form-label">Name <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="customer_name" id="customer_name" type="text" class="form-control" placeholder="Enter Customer Name" value="<?= htmlspecialchars($acustomer['fld_customer_name'] ?? '') ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter the customer name.
+                    </div>
                 </div>
                 <div class="col-md-3">
                     <label for="customer_gender" class="form-label">Gender <span class="text-danger" aria-hidden="true">*</span></label>
@@ -44,15 +50,24 @@ ob_start();
                         <option value="Male" <?= (($acustomer['fld_customer_gender'] ?? '') === 'Male') ? 'selected' : '' ?>>Male</option>
                         <option value="Female" <?= (($acustomer['fld_customer_gender'] ?? '') === 'Female') ? 'selected' : '' ?>>Female</option>
                     </select>
+                    <div class="invalid-feedback">
+                        Please select a gender.
+                    </div>
                 </div>
                 <div class="col-md-3">
                     <label for="customer_phone" class="form-label">Phone Number <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="customer_phone" id="customer_phone" type="text" class="form-control" placeholder="Enter Phone Number" value="<?= htmlspecialchars($acustomer['fld_customer_phone'] ?? '') ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter a phone number.
+                    </div>
                 </div>
 
                 <div class="col-md-3">
                     <label for="register_date" class="form-label">Register Date  <span class="text-danger" aria-hidden="true">*</span></label>
                     <input name="register_date" id="register_date" type="date" class="form-control" placeholder="Select Register Date" value="<?= htmlspecialchars($acustomer['fld_customer_register_date'] ?? '') ?>" required>
+                    <div class="invalid-feedback">
+                        Please select a registration date.
+                    </div>
                 </div>
 
             </div>
